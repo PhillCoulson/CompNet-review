@@ -74,6 +74,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; align-
 .notice { display: flex; align-items: center; gap: 13px; padding: 15px 17px; border: 1px solid var(--accent-text); background: var(--accent-light); font-size: 12px; line-height: 1.8; }
 .notice-mark { display: block; flex-shrink: 0; width: 23px; height: 23px; color: var(--accent-text); }
 .notice strong { font-weight: 600; }
+.notice.scope-notice { margin-top: 10px; padding: 8px 9px; gap: 7px; align-items: flex-start; font-size: 11px; font-weight: 400; line-height: 1.7; }
+.scope-notice .notice-mark { width: 16px; height: 16px; margin-top: 1px; }
 .main > .notice { margin-bottom: 22px; }
 .chapter { margin-bottom: 32px; scroll-margin-top: 20px; }
 .chapter-head { display: flex; align-items: center; gap: 10px; min-height: 85px; padding: 17px 20px; border: 1px solid var(--line); border-bottom: 0; }
@@ -117,6 +119,7 @@ tbody th { font-weight: 500; }
 .question-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .question-link { padding: 5px 7px; border: 1px solid #aaa79f; font-size: 11px; line-height: 1.6; text-align: left; transition: background .15s, border-color .15s; }
 .question-link[data-paper="practice"] { background: #f2f1ed; }
+.question-link[data-paper="2025-spring"] { background: var(--accent-light); }
 .question-link[data-paper="last-class"] { background: #e2e0da; }
 .question-link:active { background: var(--accent-light); }
 .muted { color: var(--muted); font-size: 11px; }
@@ -581,7 +584,7 @@ tbody th { font-weight: 500; }
       <td class="summary-cell"><p>节点移动后接入位置变化，而通信身份需保持可达；通过归属网络、当前位置登记及定位 / 转发机制支持通信。比较直接路由与经归属网络的间接路由及三角路由代价。</p><p class="review-tip"><span>易错 / 方法</span> 把稳定标识与当前位置分开；说明通信对端如何找到移动节点，以及移动后哪些状态需更新。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>移动性：直接与间接路由</h4><p>移动节点在换网后仍需可达，可用固定身份 / 地址配合当前位置。间接路由经家代理转发，易产生三角路由；直接路由由通信方获知移动位置后直接送达。</p><p class="review-tip"><span>提示</span> 可移动设备不一定每次都在通信中迁移；地址、身份和接入位置不必是同一个标识。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 62—73 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份回忆卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
       <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-mobile-ip" data-point="mobile-ip" data-coverage="2">
-      <th scope="row"><span class="point-title">移动IP网络</span></th>
+      <th scope="row"><span class="point-title">移动IP网络</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>Mobile IP 以家地址维持身份，以转交地址反映当前位置；归属代理跟踪绑定关系，通常通过隧道把分组转发到当前位置。理解代理发现、登记、封装 / 解封装与三角路由。</p><p class="review-tip"><span>易错 / 方法</span> 转交地址不是把家地址永久改掉；图解时分别标出原分组目的地址和隧道外层地址。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>Mobile IP：家地址与转交地址</h4><p>移动节点保留永久家地址，在外地获得转交地址；家代理拦截并隧道转发到转交地址。普通通信方发送的原始 IP 分组以移动节点永久地址为目的。</p><p class="review-tip"><span>提示</span> 家代理发出的外层隧道目的为转交地址，内层目的仍是家地址；题目只问“目的 IP”而不分层时应说明两者。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 75—79 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-2" aria-label="3份回忆卷中有2份明确涉及">2<span> / 3</span></span><span class="question-count">2 道考试题</span></td>
       <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="2019-autumn-choice-25" data-paper="2019-autumn" aria-label="2019 秋 · 本部 选择题25：发往移动节点的目的 IP" title="发往移动节点的目的 IP">19秋本部·选25</button><button type="button" class="question-link" data-qid="2020-autumn-choice-06" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 选择题6：家代理发送的目的地址" title="家代理发送的目的地址">20秋本部·选6 †</button></div></td></tr><tr id="point-cellular-mobility" data-point="cellular-mobility" data-coverage="0">
@@ -600,7 +603,7 @@ tbody th { font-weight: 500; }
         <details class="source-details"><summary>课件清单 · 第 0 章大纲 + 第 1—7 章 / 9 份 PDF · 915 页</summary><ul class="lecture-sources"><li>Chapter0-课程简介-25秋-WYL-正式.pdf<span>14 页</span></li><li>Chapter1-Introduction-25秋-WYL-正式.pdf<span>128 页</span></li><li>Chapter2-Physical Layer-25秋-WYL-正式.pdf<span>77 页</span></li><li>Chapter3-Data Link Layer &amp; LAN-25秋-WYL-正式.pdf<span>160 页</span></li><li>Chapter4-Network Layer-WYL-25秋-正式-1.pdf<span>51 页</span></li><li>Chapter4-Network Layer-WYL-25秋-正式-2.pdf<span>169 页</span></li><li>Chapter5-Transport Layer-WYL-25秋-正式.pdf<span>83 页</span></li><li>Chapter6-Application Layer-WYL-25秋-正式.pdf<span>138 页</span></li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf<span>95 页</span></li></ul></details>
       </section>
       <footer class="page-footer">
-        <p>计算机网络 · 章节复习档案　/　更新于 2026.11.26 · v2.0</p>
+        <p>计算机网络 · 章节复习档案　/　更新于 2026.12.07 · v2.1</p>
         <a class="back-to-top" href="#top">返回顶部 ↑</a>
         <div class="footer-links">
           <a class="github-repository-link footer-link" href="https://github.com/PhillCoulson/CompNet-review" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 上查看仓库并 Star（在新标签页打开）" title="打开 GitHub 仓库，为复习网页点 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg><span lang="en">Star on GitHub</span></a>
