@@ -366,6 +366,20 @@ tbody th { font-weight: 500; }
   .question-link { border: 0; padding: 0 3px; }
   .citations { display: none; }
 }
+
+.scope-control-row > td { padding: 11px 15px; background: var(--paper); }
+.scope-toggle { display: inline-flex; align-items: center; gap: 9px; min-width: 0; max-width: 100%; padding: 0; border: 0; color: var(--ink); font-size: 11px; line-height: 1.6; text-align: left; -webkit-appearance: none; appearance: none; }
+.scope-toggle-icon { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; box-sizing: border-box; border: 1px solid #87867f; }
+.scope-toggle-icon svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+.scope-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (hover: hover) { .scope-toggle:hover .scope-toggle-icon { background: var(--accent-light); border-color: var(--accent); } }
+@media (max-width: 760px) {
+  tbody .scope-control-row { display: block; }
+  .scope-control-row > td { padding: 7px 12px; }
+  .scope-toggle { min-height: 44px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .scope-toggle-icon svg { transition: none; } }
+@media print { .scope-toggle { display: none; } }
 </style>
 </head>
 <body>
@@ -409,8 +423,8 @@ tbody th { font-weight: 500; }
       <th scope="row"><span class="point-title">计算机网络体系结构</span></th>
       <td class="summary-cell"><p>以分层组织通信功能：OSI 七层、TCP/IP 参考模型和五层模型的层次对应及各层职责。协议是对等实体间的规则，服务是下层向上层提供的能力，接口规定服务的使用方式；封装与解封装逐层进行。</p><p class="review-tip"><span>易错 / 方法</span> 按应用—传输—网络—链路—物理梳理协议、数据单位和设备；区分端到端与逐跳地址。</p><details class="point-details"><summary>展开细项 · 3 项</summary><div class="point-detail"><h4>协议、服务与接口</h4><p>协议是同层对等实体之间的规则；服务是下层向上层提供的能力；接口是相邻层之间使用服务的边界。每层可通过封装增加首部，接收端按层解封装。</p><p class="review-tip"><span>提示</span> 多路复用并非仅在传输层出现；上层使用服务，不需要知道下层全部实现细节。</p></div><div class="point-detail"><h4>OSI 七层与 TCP/IP</h4><p>OSI 自下而上为物理、数据链路、网络、传输、会话、表示、应用层。表示层负责表示转换、压缩、加密等；会话层负责会话管理。TCP/IP 未单列这两层，不代表功能不再需要。</p><p class="review-tip"><span>提示</span> 第五层是会话层，第六层是表示层；五层模型中相应功能通常由应用层 / 应用程序承担。</p></div><div class="point-detail"><h4>跨层封装与地址层次</h4><p>应用消息封装为传输层段 / 数据报，再封装为 IP 数据报和链路帧。IP 寻址主机 / 接口，端口区分进程，MAC 用于当前链路交付；路由转发时重新封装链路帧。</p><p class="review-tip"><span>提示</span> 一般路由中 IP 源 / 目的保持端到端，MAC 逐跳变化；NAT、隧道和分片需另行分析。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 5 页</li><li>Chapter1-Introduction-25秋-WYL-正式.pdf · PDF 第 96—120 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-3" aria-label="3份试卷中有3份明确涉及">3<span> / 3</span></span><span class="question-count">4 道考试题</span><span class="question-count">1 道课堂刷题</span></td>
-      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="practice-judge-03" data-paper="2019-autumn" aria-label="19秋本部 判断题3：复用是否只在传输层" title="复用是否只在传输层">19秋本部·判3</button><button type="button" class="question-link" data-qid="practice-choice-05" data-paper="2019-autumn" aria-label="19秋本部 选择题5：OSI 第五层" title="OSI 第五层">19秋本部·选5</button><button type="button" class="question-link" data-qid="2020-autumn-judge-01" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 判断题1：TCP/IP 不需要会话 / 表示功能？" title="TCP/IP 不需要会话 / 表示功能？">20秋本部·判1</button><button type="button" class="question-link" data-qid="2025-spring-fill-01" data-paper="2025-spring" aria-label="2025 春 · 深圳回忆 填空题1：OSI 表示层" title="OSI 表示层">25春深圳·填1 †</button><button type="button" class="question-link" data-qid="last-class-choice-02" data-paper="last-class" aria-label="最后一次课刷题 · 不计考频 单选题2：OSI 中第一个端到端服务层次" title="OSI 中第一个端到端服务层次">课堂刷题·2</button></div></td></tr><tr id="point-network-history" data-point="network-history" data-coverage="0">
-      <th scope="row"><span class="point-title">计算机网络发展历史</span></th>
+      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="practice-judge-03" data-paper="2019-autumn" aria-label="19秋本部 判断题3：复用是否只在传输层" title="复用是否只在传输层">19秋本部·判3</button><button type="button" class="question-link" data-qid="practice-choice-05" data-paper="2019-autumn" aria-label="19秋本部 选择题5：OSI 第五层" title="OSI 第五层">19秋本部·选5</button><button type="button" class="question-link" data-qid="2020-autumn-judge-01" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 判断题1：TCP/IP 不需要会话 / 表示功能？" title="TCP/IP 不需要会话 / 表示功能？">20秋本部·判1</button><button type="button" class="question-link" data-qid="2025-spring-fill-01" data-paper="2025-spring" aria-label="2025 春 · 深圳回忆 填空题1：OSI 表示层" title="OSI 表示层">25春深圳·填1 †</button><button type="button" class="question-link" data-qid="last-class-choice-02" data-paper="last-class" aria-label="最后一次课刷题 · 不计考频 单选题2：OSI 中第一个端到端服务层次" title="OSI 中第一个端到端服务层次">课堂刷题·2</button></div></td></tr><tr class="scope-control-row" data-scope-control="ch1"><td colspan="4"><button type="button" class="scope-toggle" data-scope-toggle="ch1" aria-expanded="false" aria-controls="point-network-history"><span class="scope-toggle-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 7.5L10 12.5L15 7.5"/></svg></span><span class="scope-toggle-label">展开非本次期末考察内容（1项）</span></button></td></tr><tr id="point-network-history" data-point="network-history" data-out-of-scope="true" data-coverage="0">
+      <th scope="row"><span class="point-title">计算机网络发展历史</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>梳理分组交换思想与 ARPAnet、网络互连与 TCP/IP、DNS、Web 与商业化 Internet，以及移动互联网和云服务的发展脉络。1969 年 ARPAnet 首节点、1983 年 ARPAnet 转用 TCP/IP 是重要里程碑。</p><p class="review-tip"><span>易错 / 方法</span> 理解技术演进解决了什么问题，不把 Web 的出现当成 Internet 的起点。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>从分组交换到移动互联网</h4><p>20 世纪 60 年代形成分组交换研究；1969 年 ARPAnet 首节点投入运行，1972 年公开演示。70 年代推进网络互连；1983 年 ARPAnet 转用 TCP/IP，80 年代发展 DNS、NSFnet 和 TCP 拥塞控制。90 年代 Web 与商业化推动普及，随后扩展到社交、移动与云服务。</p><p class="review-tip"><span>提示</span> 按课件的历史阶段复习；历史背景不等同于当前网络产品规格。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 5 页</li><li>Chapter1-Introduction-25秋-WYL-正式.pdf · PDF 第 122—127 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份试卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
       <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr></tbody></table></section>
@@ -554,8 +568,8 @@ tbody th { font-weight: 500; }
       <th scope="row"><span class="point-title">P2P应用</span></th>
       <td class="summary-cell"><p>比较 C/S 与 P2P 文件分发：服务器上传、最慢接收者下载及总上传能力共同约束分发时间。理解 BitTorrent 分块、对等方交换，以及集中索引、分布式索引与 DHT。</p><p class="review-tip"><span>易错 / 方法</span> 推导分发时间用各必要下界的最大值；P2P 也可能依赖中心化的发现 / 引导服务。</p><details class="point-details"><summary>展开细项 · 2 项</summary><div class="point-detail"><h4>C/S 与 P2P 文件分发时间</h4><p>设文件 F bit、N 客户、服务器上传 us、最小客户端下载 dmin、各客户上传 ui：C/S 下界 max(NF/us,F/dmin)；P2P 下界 max(F/us,F/dmin,NF/(us+Σui))。</p><p class="review-tip"><span>提示</span> 这些式子首先是理想下界，不是不带条件的完成时间上界；文件 MB 转 bit 后再代入 Mbps。</p></div><div class="point-detail"><h4>BitTorrent、索引与 DHT</h4><p>BitTorrent 将文件分块，由 tracker / 对等方发现伙伴并交换稀缺块，采用互惠机制激励上传。P2P 搜索可用集中式索引、查询洪泛或分布式散列表。</p><p class="review-tip"><span>提示</span> 数据分发是否 P2P 与索引是否集中式是两个维度；知道 hash 并不等于知道当前持有者地址。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 10 页</li><li>Chapter6-Application Layer-WYL-25秋-正式.pdf · PDF 第 89—112 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-1" aria-label="3份试卷中有1份明确涉及">1<span> / 3</span></span><span class="question-count">1 道考试题</span></td>
-      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="2019-autumn-choice-09" data-paper="2019-autumn" aria-label="19秋本部 选择题9：1000 客户 P2P 分发（回忆卷独有）" title="1000 客户 P2P 分发">19秋本部·选9（回忆） †</button></div></td></tr><tr id="point-application-development" data-point="application-development" data-coverage="0">
-      <th scope="row"><span class="point-title">网络应用开发</span></th>
+      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="2019-autumn-choice-09" data-paper="2019-autumn" aria-label="19秋本部 选择题9：1000 客户 P2P 分发（回忆卷独有）" title="1000 客户 P2P 分发">19秋本部·选9（回忆） †</button></div></td></tr><tr class="scope-control-row" data-scope-control="ch6"><td colspan="4"><button type="button" class="scope-toggle" data-scope-toggle="ch6" aria-expanded="false" aria-controls="point-application-development"><span class="scope-toggle-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 7.5L10 12.5L15 7.5"/></svg></span><span class="scope-toggle-label">展开非本次期末考察内容（1项）</span></button></td></tr><tr id="point-application-development" data-point="application-development" data-out-of-scope="true" data-coverage="0">
+      <th scope="row"><span class="point-title">网络应用开发</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>按 Socket API 梳理 TCP 服务器 socket→bind→listen→accept，客户端 socket→connect，再进行读写和关闭；UDP 使用 sendto / recvfrom 等报文接口。理解监听 socket 与已连接 socket 的区别。</p><p class="review-tip"><span>易错 / 方法</span> TCP 是字节流，应用需自行定界；一次 send 不保证对应接收端一次 recv。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>Socket 编程流程</h4><p>课件略讲 socket 编程：TCP 服务器绑定、监听、接受连接后收发，客户端连接后收发；UDP 使用发送 / 接收数据报接口，不需 TCP 式 accept。</p><p class="review-tip"><span>提示</span> 阅读代码时区分监听 socket 与已连接 socket；扩展阅读部分单独识别，不据此杜撰考试题。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 10 页</li><li>Chapter6-Application Layer-WYL-25秋-正式.pdf · PDF 第 114—138 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份试卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
       <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr></tbody></table></section>
@@ -571,28 +585,28 @@ tbody th { font-weight: 500; }
       <th scope="row"><span class="point-title">无线局域网WLAN</span></th>
       <td class="summary-cell"><p>以 IEEE 802.11 为主线理解 BSS / AP、扫描与关联、CSMA/CA、随机退避、ACK 与 RTS / CTS；掌握无线帧地址含义及与有线分布系统桥接，理解漫游与增强机制。</p><p class="review-tip"><span>易错 / 方法</span> 按 To DS / From DS 和具体转发方向识别地址角色；RTS / CTS 缓解隐藏终端但并非消除所有冲突。</p><details class="point-details"><summary>展开细项 · 4 项</summary><div class="point-detail"><h4>BSS、扫描与关联</h4><p>基础设施无线 LAN 由 AP 连接站点。被动扫描接收信标后关联；主动扫描为主机发 Probe Request、AP 回 Probe Response、主机发 Association Request、AP 回 Association Response。</p><p class="review-tip"><span>提示</span> 按课件简化流程，无线主机主动发送 2 帧，整个交换 4 帧；不要把所有往返帧都算成主机发出。</p></div><div class="point-detail"><h4>CSMA/CA、RTS / CTS 与间隔</h4><p>802.11 基于侦听、退避、ACK 和可选 RTS/CTS 预约降低冲突。RTS 之前等待 DIFS，接收者等待 SIFS 后回应 CTS；数据和 ACK 之间也用 SIFS。</p><p class="review-tip"><span>提示</span> 忽略帧传输时间且可立即争用时，确认预约至少 DIFS+SIFS；若问整个 RTS/CTS/DATA/ACK 则范围不同。</p></div><div class="point-detail"><h4>802.11 三地址与有线桥接</h4><p>基础设施数据帧的地址角色受 ToDS / FromDS 影响。站点→AP：地址1=AP接收地址、地址2=站点发送地址、地址3=最终目的；AP→站点时角色相应变化。</p><p class="review-tip"><span>提示</span> AP 转发为以太网帧时保留端主机源 / 目的 MAC，不应一律把 AP MAC 填为源地址；先确定帧行进方向。</p></div><div class="point-detail"><h4>无线局域网移动与增强</h4><p>站点在同一子网内换 AP，可保持 IP，通过关联与交换机学习改变到达路径；课件还介绍无线网络扩展与蓝牙的近距离通信。</p><p class="review-tip"><span>提示</span> 换 AP 不等于必然跨 IP 子网；二层移动与三层移动要分开分析。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 17、18、19、20、21、22、24、25、26、27、28、29、30、31、32、33、34、35、36、37 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-3" aria-label="3份试卷中有3份明确涉及">3<span> / 3</span></span><span class="question-count">5 道考试题</span><span class="question-count">1 条线索</span><span class="question-count">1 道课堂刷题</span></td>
-      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="practice-choice-21" data-paper="2019-autumn" aria-label="19秋本部 选择题21：主动关联由主机发送几帧" title="主动关联由主机发送几帧">19秋本部·选21</button><button type="button" class="question-link" data-qid="practice-choice-22" data-paper="2019-autumn" aria-label="19秋本部 选择题22：无线信道预约最短时间" title="无线信道预约最短时间">19秋本部·选22 †</button><button type="button" class="question-link" data-qid="2020-autumn-choice-04" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 选择题4：802.11 信道预约" title="802.11 信道预约">20秋本部·选4 †</button><button type="button" class="question-link" data-qid="2020-autumn-long-03" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 综合题3：13KB 文件的 TCP / 无线综合" title="13KB 文件的 TCP / 无线综合">20秋本部·综3 †</button><button type="button" class="question-link" data-qid="2025-spring-choice-10" data-paper="2025-spring" aria-label="2025 春 · 深圳回忆 选择题10：802.11 主动关联帧数" title="802.11 主动关联帧数">25春深圳·选10</button><button type="button" class="question-link" data-qid="2025-spring-long-02" data-paper="2025-spring" aria-label="2025 春 · 深圳回忆 综合题2：网络层与无线综合的改编线索" title="网络层与无线综合的改编线索">25春深圳·综2 †</button><button type="button" class="question-link" data-qid="last-class-choice-24" data-paper="last-class" aria-label="最后一次课刷题 · 不计考频 单选题24：802.11 上行数据帧的三个地址" title="802.11 上行数据帧的三个地址">课堂刷题·24</button></div></td></tr><tr id="point-wireless-pan" data-point="wireless-pan" data-coverage="0">
-      <th scope="row"><span class="point-title">无线个域网WPAN</span></th>
+      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="practice-choice-21" data-paper="2019-autumn" aria-label="19秋本部 选择题21：主动关联由主机发送几帧" title="主动关联由主机发送几帧">19秋本部·选21</button><button type="button" class="question-link" data-qid="practice-choice-22" data-paper="2019-autumn" aria-label="19秋本部 选择题22：无线信道预约最短时间" title="无线信道预约最短时间">19秋本部·选22 †</button><button type="button" class="question-link" data-qid="2020-autumn-choice-04" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 选择题4：802.11 信道预约" title="802.11 信道预约">20秋本部·选4 †</button><button type="button" class="question-link" data-qid="2020-autumn-long-03" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 综合题3：13KB 文件的 TCP / 无线综合" title="13KB 文件的 TCP / 无线综合">20秋本部·综3 †</button><button type="button" class="question-link" data-qid="2025-spring-choice-10" data-paper="2025-spring" aria-label="2025 春 · 深圳回忆 选择题10：802.11 主动关联帧数" title="802.11 主动关联帧数">25春深圳·选10</button><button type="button" class="question-link" data-qid="2025-spring-long-02" data-paper="2025-spring" aria-label="2025 春 · 深圳回忆 综合题2：网络层与无线综合的改编线索" title="网络层与无线综合的改编线索">25春深圳·综2 †</button><button type="button" class="question-link" data-qid="last-class-choice-24" data-paper="last-class" aria-label="最后一次课刷题 · 不计考频 单选题24：802.11 上行数据帧的三个地址" title="802.11 上行数据帧的三个地址">课堂刷题·24</button></div></td></tr><tr class="scope-control-row" data-scope-control="ch7"><td colspan="4"><button type="button" class="scope-toggle" data-scope-toggle="ch7" aria-expanded="false" aria-controls="point-wireless-pan point-cellular-networks point-mobility-principles point-mobile-ip point-cellular-mobility point-mobility-upper-layers"><span class="scope-toggle-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 7.5L10 12.5L15 7.5"/></svg></span><span class="scope-toggle-label">展开非本次期末考察内容（6项）</span></button></td></tr><tr id="point-wireless-pan" data-point="wireless-pan" data-out-of-scope="true" data-coverage="0">
+      <th scope="row"><span class="point-title">无线个域网WPAN</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>WPAN 面向个人周边设备的短距离互连，蓝牙是典型实例。课件通过经典蓝牙说明 2.4GHz ISM 频段、跳频、时分访问与微微网，以及控制节点协调成员通信的组织方式。</p><p class="review-tip"><span>易错 / 方法</span> 课件中的距离、时隙和跳频参数属于所述经典蓝牙模型，不推广为所有蓝牙版本或所有 WPAN 的统一规格。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>经典蓝牙示例与微微网</h4><p>课件以短距离（通常小于 10m）、替代外设线缆的场景说明 WPAN：无固定基础设施的自组织连接，使用 2.4GHz ISM 频段。经典蓝牙示例使用 625μs 时隙和 79 个跳频频点，由控制节点轮询成员；微微网组织与低功耗状态用于协调接入和节能。</p><p class="review-tip"><span>提示</span> 复习技术原理与网络组织，参数严格按课件示例适用范围理解。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 36、37 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份试卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
-      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-cellular-networks" data-point="cellular-networks" data-coverage="0">
-      <th scope="row"><span class="point-title">蜂窝移动通信网络</span></th>
+      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-cellular-networks" data-point="cellular-networks" data-out-of-scope="true" data-coverage="0">
+      <th scope="row"><span class="point-title">蜂窝移动通信网络</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>蜂窝网络把覆盖区域划分为小区，通过基站和核心网实现接入、连接管理与移动服务。掌握无线接入网 / 核心网角色、频率复用及蜂窝通信演进的基本思路。</p><p class="review-tip"><span>易错 / 方法</span> 无线资源调度、跨小区切换与端到端路由属于不同层次的问题。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>蜂窝网络与代际演进</h4><p>蜂窝网络通过基站和核心网提供广域移动接入；课件从 2G / 3G 讲到 LTE / 4G、5G，区分无线接入、移动管理与数据 / 语音承载。</p><p class="review-tip"><span>提示</span> 名词比较围绕网络结构和业务承载，不仅记代际速率；具体扩展按本课件范围复习。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 39—60 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份试卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
-      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-mobility-principles" data-point="mobility-principles" data-coverage="0">
-      <th scope="row"><span class="point-title">移动通信基本原理：编址与路由</span></th>
+      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-mobility-principles" data-point="mobility-principles" data-out-of-scope="true" data-coverage="0">
+      <th scope="row"><span class="point-title">移动通信基本原理：编址与路由</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>节点移动后接入位置变化，而通信身份需保持可达；通过归属网络、当前位置登记及定位 / 转发机制支持通信。比较直接路由与经归属网络的间接路由及三角路由代价。</p><p class="review-tip"><span>易错 / 方法</span> 把稳定标识与当前位置分开；说明通信对端如何找到移动节点，以及移动后哪些状态需更新。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>移动性：直接与间接路由</h4><p>移动节点在换网后仍需可达，可用固定身份 / 地址配合当前位置。间接路由经家代理转发，易产生三角路由；直接路由由通信方获知移动位置后直接送达。</p><p class="review-tip"><span>提示</span> 可移动设备不一定每次都在通信中迁移；地址、身份和接入位置不必是同一个标识。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 62—73 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份试卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
-      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-mobile-ip" data-point="mobile-ip" data-coverage="2">
+      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-mobile-ip" data-point="mobile-ip" data-out-of-scope="true" data-coverage="2">
       <th scope="row"><span class="point-title">移动IP网络</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>Mobile IP 以家地址维持身份，以转交地址反映当前位置；归属代理跟踪绑定关系，通常通过隧道把分组转发到当前位置。理解代理发现、登记、封装 / 解封装与三角路由。</p><p class="review-tip"><span>易错 / 方法</span> 转交地址不是把家地址永久改掉；图解时分别标出原分组目的地址和隧道外层地址。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>Mobile IP：家地址与转交地址</h4><p>移动节点保留永久家地址，在外地获得转交地址；家代理拦截并隧道转发到转交地址。普通通信方发送的原始 IP 分组以移动节点永久地址为目的。</p><p class="review-tip"><span>提示</span> 家代理发出的外层隧道目的为转交地址，内层目的仍是家地址；题目只问“目的 IP”而不分层时应说明两者。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 75—79 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-2" aria-label="3份试卷中有2份明确涉及">2<span> / 3</span></span><span class="question-count">2 道考试题</span></td>
-      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="2019-autumn-choice-25" data-paper="2019-autumn" aria-label="19秋本部 选择题25：发往移动节点的目的 IP（回忆卷独有）" title="发往移动节点的目的 IP">19秋本部·选25（回忆）</button><button type="button" class="question-link" data-qid="2020-autumn-choice-06" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 选择题6：家代理发送的目的地址" title="家代理发送的目的地址">20秋本部·选6 †</button></div></td></tr><tr id="point-cellular-mobility" data-point="cellular-mobility" data-coverage="0">
-      <th scope="row"><span class="point-title">蜂窝移动通信网络的移动性管理</span></th>
+      <td class="question-cell"><div class="question-links"><button type="button" class="question-link" data-qid="2019-autumn-choice-25" data-paper="2019-autumn" aria-label="19秋本部 选择题25：发往移动节点的目的 IP（回忆卷独有）" title="发往移动节点的目的 IP">19秋本部·选25（回忆）</button><button type="button" class="question-link" data-qid="2020-autumn-choice-06" data-paper="2020-autumn" aria-label="2020 秋 · 本部回忆 选择题6：家代理发送的目的地址" title="家代理发送的目的地址">20秋本部·选6 †</button></div></td></tr><tr id="point-cellular-mobility" data-point="cellular-mobility" data-out-of-scope="true" data-coverage="0">
+      <th scope="row"><span class="point-title">蜂窝移动通信网络的移动性管理</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>位置管理负责跟踪移动终端以支持寻呼和可达；切换管理在移动跨小区时转移接入连接。结合蜂窝架构理解归属 / 访问位置记录、登记、寻呼与切换时信令和数据路径变化。</p><p class="review-tip"><span>易错 / 方法</span> 区分位置更新、来话定位与正在通信时的切换，不把三者当作一次操作。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>蜂窝移动与切换</h4><p>移动管理跟踪终端位置，切换在终端移动时更新接入 / 转发路径。课件讨论 GSM、LTE 场景下的注册与跨接入点移动。</p><p class="review-tip"><span>提示</span> 切换带来的路径变化、丢包和时延不等于端到端 TCP 连接必然重建。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 81—92 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份试卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
-      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-mobility-upper-layers" data-point="mobility-upper-layers" data-coverage="0">
-      <th scope="row"><span class="point-title">移动性与高层网络协议</span></th>
+      <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr><tr id="point-mobility-upper-layers" data-point="mobility-upper-layers" data-out-of-scope="true" data-coverage="0">
+      <th scope="row"><span class="point-title">移动性与高层网络协议</span><div class="notice scope-notice" role="note"><svg class="notice-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><rect x="11.2" y="6" width="1.6" height="8" rx="0.8" fill="currentColor"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><p>不在本次期末考察范围内</p></div></th>
       <td class="summary-cell"><p>无线误码、链路重传、切换中断、RTT 变化和乱序可能影响 TCP 及应用性能。TCP 可能将非拥塞丢包解释为拥塞而降窗；理解链路层修复、端到端改进与应用自适应之间的权衡。</p><p class="review-tip"><span>易错 / 方法</span> 不能把每次无线丢包都判断为网络拥塞，也不能认为链路层重传对 TCP 时延无影响。</p><details class="point-details"><summary>展开细项 · 1 项</summary><div class="point-detail"><h4>无线 / 移动对高层的影响</h4><p>无线误码、切换和链路特性变化会引起丢失与 RTT 波动，传统 TCP 可能将非拥塞丢失误判为拥塞并降低窗口。</p><p class="review-tip"><span>提示</span> 分析吞吐下降时区分链路错误、移动切换与网络拥塞，不以一次丢包直接断言拥塞发生。</p></div></details><details class="citations"><summary>资料依据 · PDF 页序</summary><ul><li>Chapter0-课程简介-25秋-WYL-正式.pdf · PDF 第 11 页</li><li>Chapter7-Wireless &amp; Mobile Networks-WYL-25秋-正式.pdf · PDF 第 94 页</li></ul><p>以第 0 章课程大纲划分知识点，细项依据对应章节课件归纳；题目推导以原题条件及参考答案中的假设为准。</p></details></td>
       <td class="frequency-cell"><span class="frequency coverage-0" aria-label="3份试卷中有0份明确涉及">0<span> / 3</span></span><span class="question-count">0 道考试题</span></td>
       <td class="question-cell"><div class="question-links"><span class="muted">本次收录未见</span></div></td></tr></tbody></table></section></div>
@@ -641,6 +655,9 @@ const points = new Map(review.chapters.flatMap(chapter => chapter.points.map(poi
 const papers = new Map(review.papers.map(paper => [paper.id, paper]));
 const rows = [...document.querySelectorAll("[data-point]")];
 const chapters = [...document.querySelectorAll(".chapter")];
+const scopeButtons = new Map([...document.querySelectorAll("[data-scope-toggle]")].map(button => [button.dataset.scopeToggle, button]));
+const expandedScopeChapters = new Set();
+const scopeSearchOverrides = new Map();
 const tocLinks = [...document.querySelectorAll("[data-chapter]")];
 const search = document.getElementById("search");
 const paperFilter = document.getElementById("paper-filter");
@@ -682,14 +699,35 @@ function applyFilters() {
   const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const paperId = paperFilter.value;
   const coverage = coverageFilter.value;
-  let visibleCount = 0;
-  const visibleQuestions = new Set();
-  for (const row of rows) {
+  const matches = rows.map(row => {
     const point = points.get(row.dataset.point);
-    const matchesSearch = terms.every(term => searchIndex.get(point.id).includes(term));
-    const matchesPaper = paperId === "all" || point.linked_paper_ids.includes(paperId);
-    const matchesCoverage = coverage === "all" || point.frequency.paper_count === Number(coverage);
-    row.hidden = !(matchesSearch && matchesPaper && matchesCoverage);
+    return {
+      row,
+      chapterId: row.closest(".chapter").id,
+      excluded: row.dataset.outOfScope === "true",
+      matched: terms.every(term => searchIndex.get(point.id).includes(term)) &&
+        (paperId === "all" || point.linked_paper_ids.includes(paperId)) &&
+        (coverage === "all" || point.frequency.paper_count === Number(coverage))
+    };
+  });
+  const searchScopeChapters = new Set(matches.filter(item => terms.length && item.excluded && item.matched).map(item => item.chapterId));
+  const effectiveScope = new Map();
+  for (const [chapterId, button] of scopeButtons) {
+    const expanded = scopeSearchOverrides.has(chapterId) ? scopeSearchOverrides.get(chapterId) :
+      expandedScopeChapters.has(chapterId) || searchScopeChapters.has(chapterId);
+    effectiveScope.set(chapterId, expanded);
+    button.setAttribute("aria-expanded", String(expanded));
+    const count = button.getAttribute("aria-controls").split(" ").length;
+    button.querySelector(".scope-toggle-label").textContent = `${expanded ? "收起" : "展开"}非本次期末考察内容（${count}项）`;
+  }
+  let visibleCount = 0;
+  let foldedCount = 0;
+  const visibleQuestions = new Set();
+  for (const item of matches) {
+    const {row, chapterId, excluded, matched} = item;
+    const folded = excluded && !effectiveScope.get(chapterId);
+    row.hidden = !matched || folded;
+    if (matched && folded) foldedCount += 1;
     for (const button of row.querySelectorAll("[data-qid]")) {
       button.hidden = paperId !== "all" && button.dataset.paper !== paperId;
       if (!row.hidden && !button.hidden) visibleQuestions.add(button.dataset.qid);
@@ -697,16 +735,31 @@ function applyFilters() {
     if (!row.hidden) visibleCount += 1;
   }
   for (const chapter of chapters) {
-    chapter.hidden = ![...chapter.querySelectorAll("[data-point]")].some(row => !row.hidden);
+    const hasVisibleRows = matches.some(item => item.chapterId === chapter.id && !item.row.hidden);
+    chapter.hidden = !matches.some(item => item.chapterId === chapter.id && item.matched);
+    const control = chapter.querySelector("[data-scope-control]");
+    if (control) control.hidden = !matches.some(item => item.chapterId === chapter.id && item.excluded && item.matched);
+    chapter.querySelector("table").hidden = !hasVisibleRows && (!control || control.hidden);
     const link = tocLinks.find(item => item.dataset.chapter === chapter.id);
     link.hidden = chapter.hidden;
   }
-  document.getElementById("empty-state").hidden = visibleCount > 0;
-  resultStatus.textContent = `显示 ${visibleCount} / ${points.size} 个知识点 · ${visibleQuestions.size} 道不同题目`;
+  document.getElementById("empty-state").hidden = matches.some(item => item.matched);
+  resultStatus.textContent = `显示 ${visibleCount} / ${points.size} 个知识点 · ${visibleQuestions.size} 道不同题目${foldedCount ? ` · 已收起 ${foldedCount} 项非考察内容` : ""}`;
   updateToc();
 }
 
+for (const [chapterId, button] of scopeButtons) {
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") !== "true";
+    if (search.value.trim()) scopeSearchOverrides.set(chapterId, expanded);
+    else if (expanded) expandedScopeChapters.add(chapterId);
+    else expandedScopeChapters.delete(chapterId);
+    applyFilters();
+  });
+}
+
 function resetFilters() {
+  scopeSearchOverrides.clear();
   search.value = "";
   paperFilter.value = "all";
   coverageFilter.value = "all";
@@ -903,7 +956,7 @@ function moveQuestion(direction) {
 }
 
 document.getElementById("filters").disabled = false;
-search.addEventListener("input", applyFilters);
+search.addEventListener("input", () => { scopeSearchOverrides.clear(); applyFilters(); });
 paperFilter.addEventListener("change", applyFilters);
 coverageFilter.addEventListener("change", applyFilters);
 document.getElementById("reset-filters").addEventListener("click", resetFilters);
@@ -953,7 +1006,15 @@ document.getElementById("toc-links").addEventListener("click", event => {
 function revealHashTarget() {
   const targetId = decodeURIComponent(location.hash.slice(1));
   const target = document.getElementById(targetId);
-  if (target && (target.hidden || target.closest("[hidden]"))) resetFilters();
+  if (!target) return;
+  const scopeRow = target.closest('[data-out-of-scope="true"]');
+  if (scopeRow) {
+    const chapterId = scopeRow.closest(".chapter").id;
+    expandedScopeChapters.add(chapterId);
+    scopeSearchOverrides.delete(chapterId);
+  }
+  if (target.hidden || target.closest("[hidden]")) resetFilters();
+  else if (scopeRow) applyFilters();
 }
 window.addEventListener("hashchange", revealHashTarget);
 revealHashTarget();
